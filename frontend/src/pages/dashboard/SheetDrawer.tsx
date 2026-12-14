@@ -4,7 +4,7 @@ import { Icon } from '../../components/ui/Icon.tsx'
 import { UploadPanel } from '../../features/projects/components/UploadPanel.tsx'
 import type { SessionSummary } from '../../features/projects/types.ts'
 import type { Sheet } from '../../features/sheets/types.ts'
-import { DEFAULT_DRAWER_WIDTH, resizeDrawerWidth } from './drawer.ts'
+import { DEFAULT_DRAWER_WIDTH, MAX_DRAWER_WIDTH, MIN_DRAWER_WIDTH, resizeDrawerWidth } from './drawer.ts'
 
 type Props = {
   open: boolean
@@ -109,7 +109,7 @@ export function SheetDrawer({ open, onOpenChange, documents, documentId, pages, 
         </aside>
       </div>
       {open && <div role="separator" tabIndex={0} aria-orientation="vertical" aria-label="Resize sheet drawer"
-        aria-valuemin={220} aria-valuemax={420} aria-valuenow={Math.round(previewWidth ?? width)}
+        aria-valuemin={MIN_DRAWER_WIDTH} aria-valuemax={MAX_DRAWER_WIDTH} aria-valuenow={Math.round(previewWidth ?? width)}
         className="absolute inset-y-0 -right-1 w-2 touch-none cursor-col-resize before:absolute before:inset-y-0 before:left-1/2 before:w-px before:bg-border hover:before:bg-accent focus-visible:outline-2 focus-visible:outline-accent"
         title="Drag the border to resize" onPointerDown={start} onPointerMove={move} onPointerUp={finish} onPointerCancel={cancel} onLostPointerCapture={cancel}
         onKeyDown={(event) => {
