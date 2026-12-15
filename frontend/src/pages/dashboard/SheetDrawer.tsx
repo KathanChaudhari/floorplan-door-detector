@@ -93,7 +93,7 @@ export function SheetDrawer({ open, onOpenChange, documents, documentId, pages, 
               <button type="button" className="flex min-w-0 flex-1 items-center gap-2 py-2 text-left disabled:opacity-60" disabled={busy}
                 aria-current={sheet.number === page?.number ? 'page' : undefined} onClick={() => void onOpenPage(sheet.number)}>
                 <Icon name="file" size={18} />
-                <span className="flex-1 text-[11px]">Sheet {sheet.number}{sheet.detected && <small className="mt-1 block text-[10px] text-muted">{sheet.boxes.length} openings</small>}</span>
+                <span className="flex-1 text-[11px]">Sheet {sheet.number}{sheet.detected && <small className="mt-1 block text-[10px] text-muted">{sheet.boxes.length} {sheet.boxes.length === 1 ? 'opening' : 'openings'}</small>}</span>
                 {dirty && sheet.number === page?.number && <span className="size-[5px] rounded-full bg-[#bc8b32]" title="Unsaved edits"><span className="sr-only">Unsaved edits</span></span>}
                 {sheet.reviewed && <span className="text-accent" title="Reviewed"><Icon name="check" size={14} /><span className="sr-only">Reviewed</span></span>}
               </button>
