@@ -94,7 +94,7 @@ export function SheetDrawer({ open, onOpenChange, documents, documentId, pages, 
                 aria-current={sheet.number === page?.number ? 'page' : undefined} onClick={() => void onOpenPage(sheet.number)}>
                 <Icon name="file" size={18} />
                 <span className="flex-1 text-[11px]">Sheet {sheet.number}{sheet.detected && <small className="mt-1 block text-[10px] text-muted">{sheet.boxes.length} openings</small>}</span>
-                {dirty && sheet.number === page?.number && <span className="size-[5px] rounded-full bg-[#bc8b32]" title="Unsaved edits" />}
+                {dirty && sheet.number === page?.number && <span className="size-[5px] rounded-full bg-[#bc8b32]" title="Unsaved edits"><span className="sr-only">Unsaved edits</span></span>}
                 {sheet.reviewed && <span className="text-accent" title="Reviewed"><Icon name="check" size={14} /><span className="sr-only">Reviewed</span></span>}
               </button>
             </li>)}
@@ -108,10 +108,10 @@ export function SheetDrawer({ open, onOpenChange, documents, documentId, pages, 
           </div>}
         </aside>
       </div>
-      {open && <div role="separator" tabIndex={0} aria-orientation="vertical" aria-label="Resize sheet drawer"
+      {open && <div role="separator" tabIndex={0} aria-orientation="vertical" aria-label="Resize sheet drawer" aria-controls="sheet-drawer"
         aria-valuemin={MIN_DRAWER_WIDTH} aria-valuemax={MAX_DRAWER_WIDTH} aria-valuenow={Math.round(previewWidth ?? width)}
         className="absolute inset-y-0 -right-1 w-2 touch-none cursor-col-resize before:absolute before:inset-y-0 before:left-1/2 before:w-px before:bg-border hover:before:bg-accent focus-visible:outline-2 focus-visible:outline-accent"
-        title="Drag the border to resize" onPointerDown={start} onPointerMove={move} onPointerUp={finish} onPointerCancel={cancel} onLostPointerCapture={cancel}
+        title="Drag the border or use the arrow keys to resize" onPointerDown={start} onPointerMove={move} onPointerUp={finish} onPointerCancel={cancel} onLostPointerCapture={cancel}
         onKeyDown={(event) => {
           if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
           event.preventDefault()
