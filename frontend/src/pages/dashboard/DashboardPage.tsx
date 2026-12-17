@@ -35,8 +35,8 @@ export function DashboardPage() {
 
   return <div className="flex h-dvh min-h-[480px] flex-col bg-white">
     <header className="flex h-14 shrink-0 items-center border-b border-border px-4">
-      <Button id="drawer-toggle" variant="ghost" size="icon" aria-label="Toggle sheet drawer" aria-expanded={drawerOpen} aria-controls="sheet-drawer"
-        onClick={() => setDrawerOpen((open) => !open)} title="Files and sheets"><Icon name="sidebar" size={20} /></Button>
+      <Button id="drawer-toggle" variant="ghost" size="icon" aria-label={drawerOpen ? 'Close files and sheets' : 'Open files and sheets'} aria-expanded={drawerOpen} aria-controls="sheet-drawer"
+        onClick={() => setDrawerOpen((open) => !open)} title={drawerOpen ? 'Close files and sheets' : 'Open files and sheets'}><Icon name="sidebar" size={20} /></Button>
     </header>
     <div className="relative flex min-h-0 flex-1">
       <SheetDrawer open={drawerOpen} onOpenChange={setDrawerOpen} documents={review.sessions}
